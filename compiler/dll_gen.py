@@ -9,6 +9,8 @@ def llvm_to_py(ir_type: ir.Type):
             return 'int'
         case ir.VoidType():
             return 'None'
+        case ir.IntType(width=1):
+            return 'bool'
         case _:
             raise NotImplementedError(ir_type)
 
